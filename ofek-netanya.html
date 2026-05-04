@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אופק האינסטלטור – אינסטלטור מומלץ בנתניה והסביבה</title>
+  <meta name="description" content="אופק – אינסטלטור מומלץ בנתניה והסביבה. דירוג 9.87 מתוך 440 לקוחות מאומתים. מוסמך ממכללת רופין. עבודה יסודית, מקצועית ודייקנית." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #0b1520;
+      --bg2:     #0e1c2e;
+      --navy:    #112240;
+      --blue:    #1565a8;
+      --sky:     #2196f3;
+      --teal:    #00b4d8;
+      --gold:    #f4a022;
+      --orange:  #e8520a;
+      --white:   #ffffff;
+      --offwhite:#e8f1ff;
+      --muted:   rgba(200,220,255,0.55);
+      --border:  rgba(100,160,255,0.15);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ═══════════════════════════
+       STICKY BOTTOM CALL BAR
+    ═══════════════════════════ */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+    }
+
+    .sticky-bar a {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 20px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.3px;
+      transition: filter 0.2s;
+    }
+    .sticky-bar a:hover { filter: brightness(1.12); }
+
+    .sticky-bar .bar-main {
+      background: linear-gradient(90deg, #d44a00, var(--gold));
+      color: #fff;
+      flex: 2;
+    }
+
+    .sticky-bar .bar-whatsapp {
+      background: #25d366;
+      color: #fff;
+      flex: 1;
+      font-size: 0.92rem;
+    }
+
+    .ring-icon {
+      display: flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: ring 2.5s ease-in-out infinite;
+    }
+
+    @keyframes ring {
+      0%,55%,100%{transform:rotate(0)} 5%{transform:rotate(18deg)} 10%{transform:rotate(-16deg)} 15%{transform:rotate(14deg)} 20%{transform:rotate(-10deg)} 25%{transform:rotate(0)}
+    }
+
+    /* ═══════════════════════════
+       FLOATING BUTTON
+    ═══════════════════════════ */
+    .float-btn {
+      position: fixed;
+      left: 20px; bottom: 80px;
+      z-index: 999;
+    }
+    .float-btn a {
+      display: flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--sky), var(--blue));
+      color: #fff; text-decoration: none;
+      padding: 13px 22px; border-radius: 50px;
+      font-weight: 700; font-size: 0.9rem;
+      box-shadow: 0 6px 28px rgba(33,150,243,0.45);
+      white-space: nowrap;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .float-btn a:hover { transform: translateY(-3px); box-shadow: 0 10px 36px rgba(33,150,243,0.6); }
+
+    /* ═══════════════════════════
+       NAV
+    ═══════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(11,21,32,0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+
+    .nav-logo { text-decoration: none; }
+    .nav-logo .l1 { font-weight: 900; font-size: 1.35rem; color: var(--white); }
+    .nav-logo .l2 { font-size: 0.72rem; color: var(--teal); font-weight: 500; letter-spacing: 1px; display: block; margin-top: -2px; }
+
+    .nav-cta {
+      display: flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      color: #fff; text-decoration: none;
+      padding: 10px 24px; border-radius: 8px;
+      font-weight: 800; font-size: 0.95rem;
+      box-shadow: 0 4px 18px rgba(244,160,34,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(244,160,34,0.5); }
+
+    /* ═══════════════════════════
+       HERO
+    ═══════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 110px 48px 120px;
+      position: relative; overflow: hidden;
+      background: linear-gradient(150deg, #0b1520 0%, #0e2040 60%, #071830 100%);
+    }
+
+    /* animated water/pipe lines */
+    .hero-lines {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .hero-lines svg { width: 100%; height: 100%; opacity: 0.06; }
+
+    .hero-orb {
+      position: absolute; border-radius: 50%; pointer-events: none;
+    }
+    .orb1 { width: 700px; height: 700px; top: -200px; right: -150px;
+      background: radial-gradient(circle, rgba(33,150,243,.15) 0%, transparent 65%); }
+    .orb2 { width: 450px; height: 450px; bottom: -100px; left: -80px;
+      background: radial-gradient(circle, rgba(244,160,34,.1) 0%, transparent 65%); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,180,216,0.12); border: 1px solid rgba(0,180,216,0.35);
+      color: var(--teal); padding: 7px 18px; border-radius: 50px;
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 22px; width: fit-content;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .hero h1 {
+      font-weight: 900; font-size: clamp(2.6rem, 6.5vw, 5.2rem);
+      line-height: 1.06; margin-bottom: 18px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(125deg, var(--gold), var(--orange));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem; color: var(--muted); max-width: 520px;
+      line-height: 1.75; margin-bottom: 40px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      color: #fff; text-decoration: none;
+      padding: 17px 36px; border-radius: 10px;
+      font-weight: 900; font-size: 1.05rem;
+      box-shadow: 0 8px 32px rgba(244,160,34,0.38);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 14px 42px rgba(244,160,34,0.55); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; text-decoration: none;
+      padding: 17px 32px; border-radius: 10px;
+      font-weight: 700; font-size: 1.05rem;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.14); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; gap: 52px; margin-top: 64px; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.45s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-n {
+      font-weight: 900; font-size: 2.6rem;
+      background: linear-gradient(135deg, var(--gold), #ffe082);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      line-height: 1;
+    }
+    .stat-l { font-size: 0.78rem; color: var(--muted); margin-top: 5px; font-weight: 500; }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(24px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* ═══════════════════════════
+       TRUST BAR
+    ═══════════════════════════ */
+    .trust-bar {
+      background: linear-gradient(90deg, #0a1a2e, #0d2040, #0a1a2e);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 22px 48px;
+      display: flex; gap: 0; overflow: hidden;
+    }
+    .trust-items {
+      display: flex; gap: 56px; align-items: center;
+      animation: scrollLeft 22s linear infinite;
+      white-space: nowrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.88rem; font-weight: 600; color: var(--offwhite);
+      flex-shrink: 0;
+    }
+    .trust-item span { color: var(--teal); font-size: 1.2rem; }
+    @keyframes scrollLeft {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ═══════════════════════════
+       SECTIONS
+    ═══════════════════════════ */
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 88px 48px; }
+
+    .sec-tag { font-size: 0.75rem; font-weight: 800; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+    .sec-title { font-weight: 900; font-size: clamp(1.7rem, 3.8vw, 2.6rem);
+      color: var(--white); margin-bottom: 14px; line-height: 1.2; }
+    .sec-desc { color: var(--muted); font-size: 1rem; line-height: 1.75;
+      max-width: 520px; margin-bottom: 52px; }
+
+    /* ═══════════════════════════
+       PRICE TABLE
+    ═══════════════════════════ */
+    .prices-bg { background: var(--bg2); }
+    .price-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px;
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .price-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 24px;
+      background: rgba(255,255,255,0.03);
+      transition: background 0.2s;
+      gap: 16px;
+    }
+    .price-row:hover { background: rgba(33,150,243,0.08); }
+    .price-name { font-size: 0.92rem; color: var(--offwhite); font-weight: 500; }
+    .price-val {
+      font-weight: 800; font-size: 0.95rem; white-space: nowrap;
+      color: var(--gold); background: rgba(244,160,34,0.1);
+      padding: 4px 12px; border-radius: 20px;
+    }
+
+    /* ═══════════════════════════
+       SERVICES
+    ═══════════════════════════ */
+    .services-bg { background: var(--bg); }
+    .srv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 18px; }
+
+    .srv-card {
+      padding: 30px 26px;
+      background: linear-gradient(145deg, rgba(17,34,64,0.7), rgba(11,21,32,0.9));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .srv-card::after {
+      content: ''; position: absolute; top:0; left:0; right:0; height:3px;
+      background: linear-gradient(90deg, var(--teal), var(--sky));
+      transform: scaleX(0); transition: transform 0.3s;
+    }
+    .srv-card:hover { transform: translateY(-5px); border-color: rgba(33,150,243,0.4);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4); }
+    .srv-card:hover::after { transform: scaleX(1); }
+
+    .srv-icon {
+      font-size: 2rem; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px;
+      background: rgba(33,150,243,0.12); border-radius: 12px;
+    }
+    .srv-card h3 { font-weight: 800; font-size: 1rem; color: var(--white); margin-bottom: 8px; }
+    .srv-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+    /* ═══════════════════════════
+       WHY
+    ═══════════════════════════ */
+    .why-bg { background: var(--bg2); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 24px; }
+    .why-card {
+      padding: 36px 28px; border-radius: 14px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .why-icon { font-size: 2.2rem; }
+    .why-card h3 { font-weight: 800; font-size: 1rem; color: var(--white); }
+    .why-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+    /* ═══════════════════════════
+       REVIEWS
+    ═══════════════════════════ */
+    .reviews-bg { background: var(--bg); }
+    .score-banner {
+      display: flex; align-items: center; gap: 28px; margin-bottom: 52px;
+      padding: 28px 32px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(33,150,243,0.12), rgba(0,180,216,0.06));
+      border: 1px solid rgba(33,150,243,0.2);
+      flex-wrap: wrap;
+    }
+    .big-score {
+      font-weight: 900; font-size: 4.5rem; line-height: 1;
+      background: linear-gradient(135deg, var(--gold), #ffe082);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .score-info h3 { font-weight: 800; font-size: 1.1rem; margin-bottom: 4px; }
+    .score-info p { color: var(--muted); font-size: 0.88rem; }
+
+    .score-bars { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 200px; }
+    .score-row { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; }
+    .score-row span:first-child { width: 36px; color: var(--muted); text-align: left; }
+    .bar-track { flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--teal), var(--sky)); }
+    .score-row span:last-child { width: 30px; text-align: left; font-weight: 700; color: var(--gold); }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px,1fr)); gap: 18px; }
+    .rev-card {
+      padding: 26px; border-radius: 14px;
+      background: linear-gradient(145deg, rgba(17,34,64,0.6), rgba(11,21,32,0.85));
+      border: 1px solid var(--border);
+    }
+    .rev-stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; margin-bottom: 12px; }
+    .rev-text { font-size: 0.88rem; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
+    .rev-service { font-size: 0.75rem; color: rgba(0,180,216,0.7); margin-bottom: 14px; font-style: italic; }
+    .rev-author { display: flex; align-items: center; gap: 12px; }
+    .av { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-weight: 800; font-size: 0.9rem; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--sky), var(--teal)); }
+    .av-name { font-weight: 700; font-size: 0.85rem; }
+    .av-loc { font-size: 0.75rem; color: var(--muted); }
+
+    /* ═══════════════════════════
+       CTA BOX
+    ═══════════════════════════ */
+    .cta-section { padding: 0 48px 120px; }
+    .cta-box {
+      max-width: 860px; margin: 0 auto;
+      background: linear-gradient(135deg, #1565a8, #0d2a5e);
+      border-radius: 24px; padding: 60px 52px; text-align: center;
+      position: relative; overflow: hidden;
+      box-shadow: 0 32px 80px rgba(13,27,42,0.6);
+    }
+    .cta-box::before {
+      content: ''; position: absolute; top:-120px; right:-120px;
+      width: 360px; height: 360px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+    }
+    .cta-box h2 { font-weight: 900; font-size: clamp(1.5rem, 3.5vw, 2.3rem); margin-bottom: 10px; }
+    .cta-box p { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 36px; line-height: 1.6; }
+
+    .cta-phones { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+    .ph-main {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: #fff; color: var(--blue);
+      text-decoration: none; padding: 18px 44px; border-radius: 12px;
+      font-weight: 900; font-size: 1.75rem; direction: ltr;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .ph-main:hover { transform: scale(1.04); box-shadow: 0 14px 44px rgba(0,0,0,0.35); }
+
+    .ph-free {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25);
+      color: #fff; text-decoration: none;
+      padding: 13px 30px; border-radius: 8px;
+      font-weight: 700; font-size: 0.95rem; direction: ltr;
+      transition: background 0.2s;
+    }
+    .ph-free:hover { background: rgba(255,255,255,0.18); }
+
+    .cta-note { margin-top: 20px; font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+
+    /* ═══════════════════════════
+       FOOTER
+    ═══════════════════════════ */
+    footer {
+      background: #060d16;
+      padding: 44px 48px 100px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .foot-logo { font-weight: 900; font-size: 1.5rem; margin-bottom: 6px; }
+    .foot-logo em { font-style: normal; color: var(--gold); }
+    footer p { color: var(--muted); font-size: 0.82rem; line-height: 1.7; }
+    .foot-links { display: flex; justify-content: center; gap: 28px; margin: 20px 0; flex-wrap: wrap; }
+    .foot-links a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .foot-links a:hover { color: var(--gold); }
+    .foot-cert { display: inline-block; margin: 10px 0; padding: 6px 16px; border-radius: 20px;
+      background: rgba(0,180,216,0.1); border: 1px solid rgba(0,180,216,0.25);
+      color: var(--teal); font-size: 0.78rem; font-weight: 600; }
+
+    /* ═══════════════════════════
+       SCROLL FADE
+    ═══════════════════════════ */
+    .fade { opacity:0; transform: translateY(32px); transition: opacity .6s ease, transform .6s ease; }
+    .fade.on { opacity:1; transform: translateY(0); }
+
+    /* ═══════════════════════════
+       RESPONSIVE
+    ═══════════════════════════ */
+    @media(max-width:768px){
+      nav { padding: 14px 20px; }
+      .hero { padding: 90px 20px 100px; }
+      .wrap, .cta-section { padding-left: 20px; padding-right: 20px; }
+      .trust-bar { padding: 18px 20px; }
+      .cta-box { padding: 36px 22px; }
+      .ph-main { font-size: 1.4rem; padding: 15px 28px; }
+      footer { padding: 36px 20px 100px; }
+      .float-btn { display: none; }
+      .hero-stats { gap: 28px; }
+      .score-banner { gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ====== NAV ====== -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <span class="l1">אופק האינסטלטור</span>
+    <span class="l2">נתניה והסביבה · מוסמך ממכללת רופין</span>
+  </a>
+  <a href="tel:PHONE_NUMBER" class="nav-cta">
+    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+    התקשרו עכשיו
+  </a>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero-lines">
+    <svg viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 200 Q 300 150 600 200 Q 900 250 1200 200" stroke="#2196f3" stroke-width="2" fill="none"/>
+      <path d="M0 350 Q 300 300 600 350 Q 900 400 1200 350" stroke="#00b4d8" stroke-width="1.5" fill="none"/>
+      <path d="M0 500 Q 300 450 600 500 Q 900 550 1200 500" stroke="#2196f3" stroke-width="1" fill="none"/>
+      <circle cx="200" cy="200" r="4" fill="#00b4d8"/>
+      <circle cx="600" cy="200" r="4" fill="#00b4d8"/>
+      <circle cx="1000" cy="200" r="4" fill="#00b4d8"/>
+    </svg>
+  </div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+
+  <div class="badge">⭐ דירוג 9.87 במידרג &nbsp;|&nbsp; 440+ לקוחות מרוצים</div>
+
+  <h1>האינסטלטור הכי<br>מומלץ ב<em>נתניה</em></h1>
+
+  <p class="hero-sub">
+    אופק – מוסמך ממכללת רופין, פעיל מאז 2019.<br>
+    עבודה יסודית, מקצועית ודייקנית – ממש כמו שהבטחנו.
+  </p>
+
+  <div class="hero-btns">
+    <a href="tel:PHONE_NUMBER" class="btn-gold">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      התקשרו עכשיו
+    </a>
+    <a href="#services" class="btn-ghost">
+      <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M9 5H7C5.9 5 5 5.9 5 7v14c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-2M9 5c0 1.1.9 2 2 2h2c1.1 0 2-.9 2-2M9 5c0-1.1.9-2 2-2h2c1.1 0 2 .9 2 2"/></svg>
+      כל השירותים
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-n">9.87</div>
+      <div class="stat-l">דירוג ממוצע</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">440+</div>
+      <div class="stat-l">לקוחות מאומתים</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">2019</div>
+      <div class="stat-l">שנת הקמה</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">מוסמך</div>
+      <div class="stat-l">ממכללת רופין</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TRUST BAR ====== -->
+<div class="trust-bar">
+  <div class="trust-items">
+    <div class="trust-item"><span>✔</span> עבודה יסודית ומקצועית</div>
+    <div class="trust-item"><span>⏱</span> זמינות מהירה</div>
+    <div class="trust-item"><span>💰</span> מחירים הוגנים ושקופים</div>
+    <div class="trust-item"><span>📋</span> מחירון ברור מראש</div>
+    <div class="trust-item"><span>🎓</span> מוסמך ממכללת רופין</div>
+    <div class="trust-item"><span>🛡</span> ⁠אינסטלטור מאומת במידרג</div>
+    <div class="trust-item"><span>✔</span> עבודה יסודית ומקצועית</div>
+    <div class="trust-item"><span>⏱</span> זמינות מהירה</div>
+    <div class="trust-item"><span>💰</span> מחירים הוגנים ושקופים</div>
+    <div class="trust-item"><span>📋</span> מחירון ברור מראש</div>
+    <div class="trust-item"><span>🎓</span> מוסמך ממכללת רופין</div>
+    <div class="trust-item"><span>🛡</span> אינסטלטור מאומת במידרג</div>
+  </div>
+</div>
+
+<!-- ====== PRICE TABLE ====== -->
+<div class="prices-bg">
+  <div class="wrap fade">
+    <div class="sec-tag">שקיפות מלאה</div>
+    <h2 class="sec-title">המחירון שלי</h2>
+    <p class="sec-desc">מחירים ריאליים למקרים סטנדרטיים. הצעת מחיר מדויקת לפני כל עבודה – ללא הפתעות.</p>
+    <div class="price-grid">
+      <div class="price-row"><span class="price-name">החלפת ברז (ללא עלות הברז)</span><span class="price-val">₪300–400</span></div>
+      <div class="price-row"><span class="price-name">החלפת ברז תקוע / גישה בעייתית</span><span class="price-val">₪400–500</span></div>
+      <div class="price-row"><span class="price-name">החלפת ברז פרח חמת פשוט (כולל ברז)</span><span class="price-val">₪700–900</span></div>
+      <div class="price-row"><span class="price-name">החלפת ברז ניל (כולל הברז)</span><span class="price-val">₪300–350</span></div>
+      <div class="price-row"><span class="price-name">ביקור בדיקה בלבד</span><span class="price-val">₪200–300</span></div>
+      <div class="price-row"><span class="price-name">פתיחת סתימה רגילה במטבח</span><span class="price-val">₪350–800</span></div>
+      <div class="price-row"><span class="price-name">פתיחת סתימה עם ספירלה חשמלית</span><span class="price-val">₪400–900</span></div>
+      <div class="price-row"><span class="price-name">פתיחת סתימה בשירותים</span><span class="price-val">₪350–900</span></div>
+      <div class="price-row"><span class="price-name">פתיחת סתימה בקו ביוב (ללא שורשים)</span><span class="price-val">₪600–1200</span></div>
+    </div>
+    <p style="margin-top:16px; font-size:0.78rem; color:var(--muted);">* כל המחירים כוללים מע"מ. המחירים למקרים סטנדרטיים בלבד.</p>
+  </div>
+</div>
+
+<!-- ====== SERVICES ====== -->
+<div class="services-bg" id="services">
+  <div class="wrap fade">
+    <div class="sec-tag">מה אנחנו עושים</div>
+    <h2 class="sec-title">שירותי אינסטלציה מקיפים</h2>
+    <p class="sec-desc">כל בעיה, כל מקום – אופק מגיע ומטפל.</p>
+    <div class="srv-grid">
+      <div class="srv-card">
+        <div class="srv-icon">🚿</div>
+        <h3>פתיחת סתימות</h3>
+        <p>סתימות במטבח, שירותים, אמבטיה וביוב ראשי – פתרון מהיר עם ציוד מתקדם.</p>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">🔍</div>
+        <h3>איתור נזילות</h3>
+        <p>איתור מדויק של נזילות בצנרת ותיקון מיידי, עם פגיעה מינימלית בקירות.</p>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">🚰</div>
+        <h3>החלפת ברזים וכלים</h3>
+        <p>החלפת ברזים, סיפונים, כלים סניטריים ואביזרים – מכל הסוגים.</p>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">🛁</div>
+        <h3>שיפוץ חדרי אמבט</h3>
+        <p>שיפוצים מלאים של חדרי האמבטיה כולל צנרת, ריצוף וכלים.</p>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">🌡️</div>
+        <h3>דודי חשמל ושמש</h3>
+        <p>התקנה, תיקון והחלפה של דודי חשמל ושמש, טיפול בצנרות הסקה.</p>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">💧</div>
+        <h3>הגברת לחץ מים</h3>
+        <p>פתרונות לחץ מים נמוך: התקנת משאבות ומיתקני הגברה מקצועיים.</p>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">🔧</div>
+        <h3>החלפת קווי מים וביוב</h3>
+        <p>החלפת קווים ראשיים ושדרוג צנרת ישנה לחומרים עמידים ומודרניים.</p>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">🚿</div>
+        <h3>התקנת נקודות מים חדשות</h3>
+        <p>פתיחת נקודות מים חדשות, התקנת בר מים, חיבור מכשירים ביתיים.</p>
+      </div>
+    </div>
+    <p style="margin-top:24px; font-size:0.82rem; color:var(--muted);">
+      ⚠️ שים לב: אופק <strong style="color:var(--white);">אינו</strong> מתקן תמי 4 וטוחני אשפה (רק מתקין).
+    </p>
+  </div>
+</div>
+
+<!-- ====== WHY ====== -->
+<div class="why-bg">
+  <div class="wrap fade">
+    <div class="sec-tag">למה לבחור באופק</div>
+    <h2 class="sec-title">מקצועיות שמדברת בעד עצמה</h2>
+    <p class="sec-desc">לא סתם דירוג 9.87 – כל ביקורת מאומתת על ידי לקוח אמיתי.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🎓</div>
+        <h3>מוסמך ממכללת רופין</h3>
+        <p>הסמכה מקצועית רשמית – לא כל אינסטלטור יכול להתרברב בזה.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⭐</div>
+        <h3>דירוג 9.87 מ-440 לקוחות</h3>
+        <p>כל לקוח דורג על ידי מידרג בנפרד – ממש לא קל להגיע לדירוג כזה.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📋</div>
+        <h3>מחירון שקוף</h3>
+        <p>מחיר מוצהר מראש. אופק לא מפתיע אתכם בסוף העבודה.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <h3>יחס אישי ואדיב</h3>
+        <p>מסביר פנים, סבלני, מסביר את הבעיה – כפי שמגיע ללקוח.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <h3>זמינות מהירה</h3>
+        <p>מגיע מהיום להיום – כי בעיית אינסטלציה לא יכולה לחכות.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🧹</div>
+        <h3>עבודה נקייה ומדויקת</h3>
+        <p>עובד מהר ונקי – בבסוף לא תדעו שהיה פה.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== REVIEWS ====== -->
+<div class="reviews-bg">
+  <div class="wrap fade">
+    <div class="sec-tag">חוות דעת אמיתיות</div>
+    <h2 class="sec-title">מה הלקוחות אומרים</h2>
+    <p class="sec-desc">440 ביקורות מאומתות ב-מידרג. הנה כמה מהן:</p>
+
+    <div class="score-banner">
+      <div>
+        <div class="big-score">9.87</div>
+      </div>
+      <div class="score-info">
+        <h3>דירוג כללי מעולה</h3>
+        <p>440 לקוחות מאומתים<br>חוות דעת אחרונה: דצמבר 2025</p>
+      </div>
+      <div class="score-bars">
+        <div class="score-row"><span>יחס</span><div class="bar-track"><div class="bar-fill" style="width:99.3%"></div></div><span>9.93</span></div>
+        <div class="score-row"><span>זמנים</span><div class="bar-track"><div class="bar-fill" style="width:99.5%"></div></div><span>9.95</span></div>
+        <div class="score-row"><span>מחיר</span><div class="bar-track"><div class="bar-fill" style="width:96.9%"></div></div><span>9.69</span></div>
+        <div class="score-row"><span>איכות</span><div class="bar-track"><div class="bar-fill" style="width:99.1%"></div></div><span>9.91</span></div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-service">התקנת ברז נשלף וסיפון</div>
+        <p class="rev-text">אופק מקצוען, שירותי ומסביר פנים. ממליץ בחום לכל מי שרוצה עבודה אמינה בראש שקט.</p>
+        <div class="rev-author">
+          <div class="av">א</div>
+          <div><div class="av-name">אבי י.</div><div class="av-loc">נתניה · אוגוסט 2025</div></div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-service">תיקון נזילה</div>
+        <p class="rev-text">היה מעולה! מאוד שירותי, אחראי ורציני. זמין מהיום להיום, עובד מהר ונקי.</p>
+        <div class="rev-author">
+          <div class="av">מ</div>
+          <div><div class="av-name">מיכל א.</div><div class="av-loc">נתניה · יולי 2025</div></div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-service">החלפת צינור שבור</div>
+        <p class="rev-text">אופק הגיע בהתראה קצרה לסדר את הבעיה, הפגין מקצועיות רבה. בעל מקצוע עם תודעת שירות גבוהה. בטוח שאעזר בו שוב!</p>
+        <div class="rev-author">
+          <div class="av">נ</div>
+          <div><div class="av-name">נועם א.</div><div class="av-loc">נתניה · מאי 2025</div></div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-service">החלפת סיפונים בחדר אמבטיה</div>
+        <p class="rev-text">היה מעולה. המחיר היה ממש הוגן, אפילו פרגנו לו כי הוא חייל מילואים. מסביר פנים ושירותי מאוד.</p>
+        <div class="rev-author">
+          <div class="av">ג</div>
+          <div><div class="av-name">גלעד ג.</div><div class="av-loc">נתניה · פברואר 2025</div></div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-service">תיקון נזילה + פתיחת סתימה</div>
+        <p class="rev-text">היה ממש אחלה! הכל עשר. הייתי מאוד מרוצה.</p>
+        <div class="rev-author">
+          <div class="av">ד</div>
+          <div><div class="av-name">דוד ל.</div><div class="av-loc">נתניה · דצמבר 2025</div></div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-service">החלפת ברז סוללה ואמבטיה</div>
+        <p class="rev-text">אופק מסביר פנים ושירותי מאוד. הגיע בזמן, הסביר לנו כל שלב, הכל היה מצוין.</p>
+        <div class="rev-author">
+          <div class="av">א</div>
+          <div><div class="av-name">אייל נ.</div><div class="av-loc">נתניה · יוני 2025</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== CTA ====== -->
+<div class="cta-section fade">
+  <div class="cta-box">
+    <h2>יש לכם בעיה? בואו נפתור אותה!</h2>
+    <p>זמינות מהירה, מחיר הוגן, עבודה מקצועית.<br>צרו קשר עכשיו – אופק ישמח לעזור.</p>
+    <div class="cta-phones">
+      <a href="tel:PHONE_NUMBER" class="ph-main">
+        <svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        לחצו להתקשרות
+      </a>
+      <p class="cta-note">💼 מוסמך ממכללת רופין · 🌟 דירוג 9.87 מידרג · 📍 נתניה והסביבה</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="foot-logo">אופק <em>האינסטלטור</em></div>
+  <div class="foot-cert">🎓 מוסמך ממכללת רופין · פעיל מ-2019</div>
+  <div class="foot-links">
+    <a href="tel:PHONE_NUMBER">📞 להתקשרות</a>
+    <a href="#services">שירותים</a>
+    <a href="https://www.midrag.co.il/SpCard/Sp/83820" target="_blank" rel="noopener">דירוגים במידרג</a>
+  </div>
+  <p>אינסטלטור מומלץ בנתניה והסביבה | רעננה, כפר סבא, הוד השרון ועוד</p>
+  <p style="color:rgba(255,255,255,0.2); font-size:0.72rem; margin-top:10px;">© 2025 אופק האינסטלטור. כל הזכויות שמורות.</p>
+</footer>
+
+<!-- ====== STICKY BAR ====== -->
+<div class="sticky-bar">
+  <a href="tel:PHONE_NUMBER" class="bar-main">
+    <div class="ring-icon">
+      <svg width="15" height="15" fill="white" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+    </div>
+    לחצו להתקשרות מיידית עם אופק
+  </a>
+  <a href="https://wa.me/972PHONENUMBER" class="bar-whatsapp" target="_blank" rel="noopener">
+    <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    וואטסאפ
+  </a>
+</div>
+
+<!-- ====== FLOAT ====== -->
+<div class="float-btn">
+  <a href="tel:PHONE_NUMBER">
+    <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+    התקשר עכשיו
+  </a>
+</div>
+
+<script>
+  // Scroll fade
+  const io = new IntersectionObserver(entries =>
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); }), { threshold: 0.08 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+  // Nav on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = scrollY > 60 ? 'rgba(6,13,22,0.97)' : 'rgba(11,21,32,0.88)';
+  });
+</script>
+
+</body>
+</html>
